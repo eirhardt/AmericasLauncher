@@ -3131,7 +3131,7 @@ public partial class MainWindow : Window
             _configService.Save(_config);
             if (ok && RunnerService.IsChannelRunner(profile)) VodkaSource.MarkBuilt(RunnerService.SourceDir(profile));
             if (ok && firstBuild && profile.Id is "vodka" or "vodka-rdna")
-                Dispatcher.BeginInvoke(new Action(() => VodkaPreSettings_Click(this, new RoutedEventArgs())),
+                _ = Dispatcher.BeginInvoke(new Action(() => VodkaPreSettings_Click(this, new RoutedEventArgs())),
                     System.Windows.Threading.DispatcherPriority.ApplicationIdle);
 
             if (ok)
